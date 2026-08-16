@@ -1,0 +1,315 @@
+/* ---------------------------------------------------
+   SST Bus Tracker — design tokens
+   Palette:
+     --navy       #1B2A4A  (deep transit navy — headers, text)
+     --amber      #F0A73C  (signal amber — accent, current stop)
+     --green      #3FA66E  (go/en-route status)
+     --bg         #F6F7FA  (soft platform gray)
+     --slate      #6B7280  (secondary text)
+     --line       #E3E6ED  (hairlines, borders)
+--------------------------------------------------- */
+
+:root{
+  --navy: #1B2A4A;
+  --amber: #F0A73C;
+  --green: #3FA66E;
+  --bg: #F6F7FA;
+  --slate: #6B7280;
+  --line: #E3E6ED;
+  --white: #FFFFFF;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin: 0;
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page{
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+/* ---------- Greeting ---------- */
+
+.greeting{
+  margin-bottom: 28px;
+}
+
+.eyebrow{
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+h1{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--navy);
+}
+
+/* ---------- Cards ---------- */
+
+.card{
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 20px 18px;
+  margin-top: 16px;
+  box-shadow: 0 1px 2px rgba(27, 42, 74, 0.04);
+}
+
+.card-head{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.card-head h2{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  color: var(--navy);
+  flex: 1;
+}
+
+/* ---------- Status pill ---------- */
+
+.status-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--green);
+  background: rgba(63, 166, 110, 0.12);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-dot{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(63, 166, 110, 0.5);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+  0%   { box-shadow: 0 0 0 0 rgba(63, 166, 110, 0.45); }
+  70%  { box-shadow: 0 0 0 6px rgba(63, 166, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(63, 166, 110, 0); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .status-dot{ animation: none; }
+}
+
+/* ---------- Route name ---------- */
+
+.route-name{
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+/* ---------- Signature element: route track ---------- */
+
+.route-track{
+  margin-bottom: 14px;
+}
+
+.route-line{
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  margin: 0 6px 10px;
+}
+
+.route-fill{
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber), var(--green));
+}
+
+.route-stops{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.stop{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 33%;
+}
+
+.stop-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--line);
+}
+
+.stop.passed .stop-dot{
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.stop.current .stop-dot{
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(63, 166, 110, 0.18);
+}
+
+.stop-label{
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--slate);
+  text-align: center;
+}
+
+.stop.current .stop-label{
+  color: var(--green);
+  font-weight: 600;
+}
+
+.upd-stat{
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--slate);
+}
+
+/* ---------- Live map ---------- */
+
+.map-slot{
+  padding: 0;
+  overflow: hidden;
+}
+
+.map-slot-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 10px;
+}
+
+.map-slot-head h2{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.map-driver-link{
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.map-driver-link:hover{
+  text-decoration: underline;
+}
+
+.live-map{
+  height: 260px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+
+.live-bus-marker{
+  background: transparent;
+  border: none;
+}
+
+.live-bus-pin{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 3px solid var(--white);
+  box-shadow: 0 2px 10px rgba(27, 42, 74, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bus-bounce 2s ease-in-out infinite;
+}
+
+@keyframes bus-bounce{
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+.status-dot.offline{
+  background: var(--slate);
+  animation: none;
+  box-shadow: none;
+}
+
+/* ---------- Hostel ---------- */
+
+.hostel-name{
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--navy);
+}
+
+.room{
+  margin: 0;
+  font-size: 14px;
+  color: var(--slate);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 380px){
+  h1{ font-size: 34px; }
+  .page{ padding: 24px 16px 40px; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "sst-campus-bus",
+  "version": "1.0.0",
+  "description": "SST Campus Bus live tracking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
